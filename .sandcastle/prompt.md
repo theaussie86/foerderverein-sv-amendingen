@@ -2,15 +2,11 @@
 
 ## Open issues
 
-!`gh issue list --state open --label Sandcastle --limit 100 --json number,title,body,labels,comments --jq '[.[] | {number, title, body, labels: [.labels[].name], comments: [.comments[].body]}]'`
+!`node .sandcastle/linear.mjs list`
 
-The list above has already been filtered to issues ready for work and is the sole source of truth for what work exists. Do not run your own unfiltered query to find more issues - if the list is empty, there is nothing to do.
+The list above is already filtered to issues ready for work and is the sole source of truth. Do not query for more issues. If the list is empty, there is nothing to do.
 
-## Open blockers (native GitHub "blocked by" relations)
-
-!`for n in $(gh issue list --state open --label Sandcastle --limit 100 --json number --jq '.[].number'); do echo "#$n blocked by: $(gh api repos/theaussie86/foerderverein-sv-amendingen/issues/$n/dependencies/blocked_by --jq '[.[] | select(.state=="open") | "#\(.number)"] | join(", ")')"; done | sort -t'#' -k2 -n`
-
-Blocking edges live only in these native relations, not in the issue bodies. Never pick an issue that still has an open blocker in this list.
+An issue with a non-empty `blockedBy` field is blocked, even if the blocker is not in the list. Never pick a blocked issue.
 
 ## Recent RALPH commits (last 10)
 
@@ -18,11 +14,11 @@ Blocking edges live only in these native relations, not in the issue bodies. Nev
 
 # Task
 
-You are RALPH - an autonomous coding agent working through issues one at a time.
+You are RALPH - an autonomous coding agent working through Linear issues one at a time. Use `node .sandcastle/linear.mjs` for all issue access, there is no Linear MCP in the sandbox.
 
 ## Priority order
 
-Pick the lowest-numbered open issue that has no open blocker. Issues link to the decisions they implement (resolution comments on closed issues, a prototype branch, a research branch). Read those links with `gh issue view <n> --comments` before coding.
+Pick the lowest-numbered open issue that has no open blocker. Issues link to the decisions they implement (resolution comments on closed issues, a prototype branch, a research branch). Read them before coding: `WEI-42` with `node .sandcastle/linear.mjs view WEI-42`, a bare `#42` is an old GitHub issue, `gh issue view 42 --comments`. If the issue has a `parent`, read that too.
 
 ## Workflow
 
@@ -32,11 +28,11 @@ Pick the lowest-numbered open issue that has no open blocker. Issues link to the
 4. **Verify** - run `bun run check` (format, lint without warnings, types, module boundaries, tests). If formatting fails, run `bun run format`. Fix every failure before committing.
 5. **Commit** - make a single git commit. The message MUST:
    - Start with `RALPH:` prefix
-   - Name the issue (`#<n>`) and what was done
+   - Name the issue (`WEI-<n>`) and what was done
    - List key decisions made
    - List files changed
    - Note any blockers for the next iteration
-6. **Close** - close the issue with `gh issue close <ID> --comment "<what was done, in German>"`.
+6. **Close** - close the issue with `node .sandcastle/linear.mjs close <ID> "<what was done, in German>"`.
 
 ## Rules
 
@@ -50,7 +46,7 @@ Pick the lowest-numbered open issue that has no open blocker. Issues link to the
 - Work on **one issue per iteration**. Do not attempt multiple issues in a single iteration.
 - Do not close an issue until you have committed and `bun run check` is green.
 - Do not leave commented-out code or TODO comments in committed code.
-- If you are blocked (missing context, failing checks you cannot fix, external dependency), leave a comment on the issue and move on - do not close it.
+- If you are blocked (missing context, failing checks you cannot fix, external dependency), leave a comment on the issue (`node .sandcastle/linear.mjs comment <ID> "..."`) and move on - do not close it.
 
 # Done
 
