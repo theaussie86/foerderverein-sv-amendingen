@@ -12,7 +12,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ### Issue tracker
 
-Issues liegen in GitHub Issues von `theaussie86/foerderverein-sv-amendingen`, Zugriff per `gh`. See `docs/agents/issue-tracker.md`.
+Issues liegen in Linear (Projekt `Förderverein SV Amendingen`, Team-Key `WEI`), Zugriff per Linear-MCP, nicht in GitHub Issues. Code und PRs bleiben auf GitHub. See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 

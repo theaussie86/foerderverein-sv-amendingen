@@ -1,7 +1,7 @@
 import { run, claudeCode } from "@ai-hero/sandcastle";
 import { docker } from "@ai-hero/sandcastle/sandboxes/docker";
 
-// Arbeitet offene Issues mit Label "Sandcastle" nacheinander ab, ein Issue pro Iteration.
+// Arbeitet offene Linear-Issues mit Label "sandcastle" nacheinander ab, ein Issue pro Iteration.
 // Start: bun run sandcastle (nicht auf main).
 await run({
   name: "worker",
